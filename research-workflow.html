@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-assisted Research Workflow — Li Donglin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F4F0;
+            color: #1A1A1A;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: #F5F4F0;
+            padding: 24px 0;
+        }
+
+        .nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1A1A1A;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1A1A1A;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        #header {
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            margin-bottom: 32px;
+        }
+
+        .header-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .header-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+            text-decoration: none;
+            border: 1px solid #1A1A1A;
+            padding: 8px 16px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .header-links a:hover {
+            background-color: #1A1A1A;
+            color: #fff;
+        }
+
+        /* Screenshots */
+        #screenshots {
+            padding: 0 0 80px;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .screenshots-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #E0DED8;
+        }
+
+        /* Content sections */
+        .content-section {
+            padding: 60px 0;
+            border-top: 1px solid #E0DED8;
+        }
+
+        .content-section:first-of-type {
+            border-top: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-body {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        /* Features list */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            gap: 8px;
+            padding: 16px 0;
+            border-bottom: 1px solid #E0DED8;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1A1A1A;
+            white-space: nowrap;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        /* Footer */
+        .footer-tech {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 60px 0 8px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 0 0 40px;
+        }
+
+        /* Fade-in on scroll (Intersection Observer) */
+        .fade-section:not(.in-viewport) {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.in-viewport {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    
+        /* Small-screen readability and reduced motion */
+        @media (max-width: 540px) {
+            #header { padding: 110px 0 42px; }
+            .header-title { font-size: 34px; line-height: 1.18; }
+            .header-links, .about-links { flex-wrap: wrap; }
+            .content-section { padding: 40px 0; }
+            .features-list li { flex-direction: column; gap: 4px; }
+            .feature-name { white-space: normal; }
+            .screenshots-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-section, .fade-section:not(.in-viewport) {
+                opacity: 1; transform: none; transition: none;
+            }
+        }
+        .case-steps { list-style: none; margin-top: 22px; counter-reset: step; }
+        .case-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid #E0DED8; counter-increment: step; }
+        .case-steps li::before { content: counter(step, decimal-leading-zero); font-size: 12px; color: #4A5C45; font-weight: 500; grid-row: span 2; padding-top: 3px; }
+        .case-steps strong { font-size: 15px; font-weight: 500; }
+        .case-steps span { font-size: 14px; color: #6B6B6B; line-height: 1.65; grid-column: 2; }
+        .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
+        .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
+        .case-subhead:first-of-type { margin-top: 0; }
+        .section-body a, .case-note a { color: #4A5C45; }
+    </style>
+</head>
+<body>
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">Li Donglin</a>
+            <div class="nav-links">
+                <a href="index.html">← Back</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="header">
+        <div class="container">
+            <p class="header-tag">WORKFLOW DESIGN · 2026</p>
+            <h1 class="header-title">AI-assisted Research Workflow</h1>
+            <p class="header-subtitle">From a long-running thesis to a second research project</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">Problem & Scope</p>
+            <p class="section-body">Long-running research is not a single chat prompt. Decisions, source material, analysis scripts, and intermediate outputs accumulate over months, while different tools and agents may handle different tasks. I wanted a workflow that could carry context forward without losing the rationale behind decisions.</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">First Application: Thesis Workflow</p>
+            <p class="section-body">The initial need emerged from my graduate research on historical water systems and flood resilience. I separated research decisions from execution tasks, defined bounded inputs and outputs, and used Notion and Google Drive as shared context and handoff locations. Local agents could carry out scoped work without needing the entire conversation.</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">Second Application: Transfer & Iteration</p>
+            <p class="section-body">I then adapted the approach to a separate water-governance research project. The new task required a more explicit evidence structure. I designed six linked tables with identifiers and evidence links, used GitHub for versioned artifacts, and added independent model review and human approval at meaningful checkpoints.</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">The Workflow</p>
+            <ol class="case-steps"><li><strong>Define</strong><span>Human decisions establish the question, constraints, acceptance criteria, and task boundaries.</span></li><li><strong>Execute</strong><span>Assign a specific task to an appropriate agent or tool with a clear input and output.</span></li><li><strong>Structure</strong><span>Transform source material into structured records with explicit evidence references.</span></li><li><strong>Analyze</strong><span>Work from the structured data and keep intermediate results traceable.</span></li><li><strong>Review</strong><span>Human checks and independent model review identify issues and decide what to revise.</span></li><li><strong>Revise and hand off</strong><span>Version the deliverables and carry decisions, remaining issues, and next tasks forward.</span></li></ol><div class="case-note"><strong>Tools and roles.</strong> Notion and Google Drive for context and handoffs; Git/GitHub for versioned project assets; Codex and Antigravity for scoped execution. Human review remains responsible for research decisions.</div>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">Outputs & Boundaries</p>
+            <p class="section-body">The workflow has supported real research tasks, structured evidence records, analysis, and manuscript revisions. The two applications demonstrated that a task-management and review approach could be reused across different research problems. It remains a personal research workflow—not a self-operating research platform, a multi-user SaaS product, or a guarantee of scientific validity.</p>
+        </div>
+    </section>
+    <p class="footer-tech">Personal workflow practice · Research materials and unpublished findings are not included</p>
+    <p class="footer">© 2026 Li Donglin</p>
+    <script>
+        (function() {
+            // Intersection Observer for fade-in sections (triggers every time)
+            const sections = document.querySelectorAll('.fade-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-viewport');
+                        } else {
+                            entry.target.classList.remove('in-viewport');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('in-viewport'));
+            }
+        })();
+    </script>
+
+</body>
+</html>
