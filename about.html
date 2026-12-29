@@ -182,6 +182,23 @@
             padding: 0 0 60px;
         }
 
+        #ai-workflow svg { display: block; }
+        .workflow-steps { display: none; }
+
+        @media (max-width: 640px) {
+            #ai-workflow svg { display: none; }
+            .workflow-steps {
+                display: block;
+                margin: 20px 0;
+                padding-left: 24px;
+                font-size: 14px;
+                color: #6B6B6B;
+            }
+            .workflow-steps li { padding: 8px 0; border-bottom: 1px solid #E0DED8; }
+            .workflow-steps li::marker { color: #4A5C45; }
+            .workflow-steps strong { font-weight: 500; color: #1A1A1A; }
+        }
+
         /* Footer */
         .footer {
             text-align: center;
@@ -203,8 +220,9 @@
             transform: translateY(0);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
-            @media (prefers-reduced-motion: reduce) { .fade-section:not(.in-viewport) { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
-        @media (max-width: 540px) { .photos-grid { grid-template-columns: 1fr; } .side-grid { grid-template-columns: 1fr; } }    </style>
+        @media (prefers-reduced-motion: reduce) { .fade-section:not(.in-viewport) { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+        @media (max-width: 540px) { .photos-grid { grid-template-columns: 1fr; } .side-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
 
@@ -274,7 +292,7 @@
         <div class="container">
             <p class="side-label">Earlier Content Experiment · 2026</p>
             <p class="side-desc">Designed and tested a six-step AI-assisted content pipeline, from academic sources to published short videos.</p>
-            <svg width="100%" viewBox="0 0 680 110" role="img" style="margin: 20px 0 8px; display:block;">
+            <svg width="100%" viewBox="0 0 680 110" role="img" style="margin: 20px 0 8px;">
                 <title>AI Content Workflow</title>
                 <defs>
                     <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -309,6 +327,14 @@
                 <text x="560" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B9B9B">Toutiao · Douyin</text>
                 <text x="340" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#B0AEA8">Academic paper → AI multi-tool pipeline → short video</text>
             </svg>
+            <ol class="workflow-steps">
+                <li><strong>Gemini</strong> · Topic + Paper</li>
+                <li><strong>NotebookLM</strong> · Script</li>
+                <li><strong>Google Studio</strong> · Audio</li>
+                <li><strong>NotebookLM</strong> · Slides (primary)<br><strong>豆包</strong> · Supplement</li>
+                <li><strong>剪映</strong> · Edit</li>
+                <li><strong>Publish</strong> · Toutiao · Douyin</li>
+            </ol>
             <p class="side-desc" style="margin-top:0;">4 videos published · 6,269 peak views · first monetization revenue</p>
         </div>
     </section>

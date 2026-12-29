@@ -210,7 +210,7 @@
             font-size: 12px;
             font-weight: 400;
             color: #6B6B6B;
-            padding: 60px 0 8px;
+            padding: 60px 24px 8px;
         }
 
         .footer {
@@ -258,6 +258,7 @@
         .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
         .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
         .case-subhead:first-of-type { margin-top: 0; }
+        .extension-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
         .section-body a, .case-note a { color: #4A5C45; }
     </style>
 </head>
@@ -334,7 +335,8 @@
     <section class="content-section fade-section">
         <div class="container">
             <p class="section-label">Iteration — Food Prompt Library</p>
-            <p class="section-body">During my AIGC internship, the underlying problem became more specific: storing a complete prompt was not enough when product, scenario, and production constraints changed repeatedly. I identified reusable components and extended PromptDeck with a separate food-image prompt composer.</p><ol class="case-steps"><li><strong>Separate reusable components</strong><span>Organize prompt components by product, scene, side-dish strategy, and packaging constraints.</span></li><li><strong>Compose from selections</strong><span>The extension supports three product types and four scene types; selected modules are assembled into a prompt.</span></li><li><strong>Reuse without duplication</strong><span>The user can copy the composed prompt, keeping reusable logic separate from the individual template.</span></li></ol><p class="case-note">This extension represents a refinement of the tool's scope, not a multi-user platform or a commercial deployment. <a href="https://github.com/li-dlinseektime/promptdeck/blob/main/food-aigc/index.html">View implementation ↗</a>.</p>
+            <p class="section-body">During my AIGC internship, the underlying problem became more specific: storing a complete prompt was not enough when product, scenario, and production constraints changed repeatedly. I identified reusable components and extended PromptDeck with a separate food-image prompt composer.</p><ol class="case-steps"><li><strong>Separate reusable components</strong><span>Organize prompt components by product, scene, side-dish strategy, and packaging constraints.</span></li><li><strong>Compose from selections</strong><span>The extension supports three product types and four scene types; selected modules are assembled into a prompt.</span></li><li><strong>Reuse without duplication</strong><span>The user can copy the composed prompt, keeping reusable logic separate from the individual template.</span></li></ol><p class="case-note">This extension represents a refinement of the tool's scope, not a multi-user platform or a commercial deployment.
+                <span class="extension-links"><a href="https://li-dlinseektime.github.io/promptdeck/food-aigc/index.html">Open Food Prompt Library ↗</a> <a href="https://github.com/li-dlinseektime/promptdeck/blob/main/food-aigc/index.html">View implementation ↗</a></span></p>
         </div>
     </section>
 
