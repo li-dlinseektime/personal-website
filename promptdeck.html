@@ -233,6 +233,32 @@
             transform: translateY(0);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
+    
+        /* Small-screen readability and reduced motion */
+        @media (max-width: 540px) {
+            #header { padding: 110px 0 42px; }
+            .header-title { font-size: 34px; line-height: 1.18; }
+            .header-links, .about-links { flex-wrap: wrap; }
+            .content-section { padding: 40px 0; }
+            .features-list li { flex-direction: column; gap: 4px; }
+            .feature-name { white-space: normal; }
+            .screenshots-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-section, .fade-section:not(.in-viewport) {
+                opacity: 1; transform: none; transition: none;
+            }
+        }
+        .case-steps { list-style: none; margin-top: 22px; counter-reset: step; }
+        .case-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid #E0DED8; counter-increment: step; }
+        .case-steps li::before { content: counter(step, decimal-leading-zero); font-size: 12px; color: #4A5C45; font-weight: 500; grid-row: span 2; padding-top: 3px; }
+        .case-steps strong { font-size: 15px; font-weight: 500; }
+        .case-steps span { font-size: 14px; color: #6B6B6B; line-height: 1.65; grid-column: 2; }
+        .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
+        .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
+        .case-subhead:first-of-type { margin-top: 0; }
+        .section-body a, .case-note a { color: #4A5C45; }
     </style>
 </head>
 <body>
@@ -250,9 +276,9 @@
     <!-- Header -->
     <section id="header">
         <div class="container">
-            <p class="header-tag">AI TOOL · 2025</p>
+            <p class="header-tag">PRODUCT PROTOTYPE · 2026</p>
             <h1 class="header-title">PromptDeck</h1>
-            <p class="header-subtitle">A prompt manager built for designers</p>
+            <p class="header-subtitle">From personal prompt storage to modular reuse</p>
             <div class="header-links">
                 <a href="https://li-dlinseektime.github.io/promptdeck/">Live Site ↗</a>
                 <a href="https://github.com/li-dlinseektime/promptdeck">GitHub ↗</a>
@@ -275,7 +301,7 @@
         <div class="container">
             <p class="section-label">The Problem</p>
             <p class="section-body">
-                Designers working with AI tools face a recurring frustration: prompts disappear. A network drop wipes a draft. A useful prompt from last week is buried in chat history. Switching between Claude, ChatGPT, and Midjourney means starting from scratch each time. No existing tool was built with design workflows in mind—most are either too heavy (built for dev teams) or too light (just bookmarks).
+                The problem came from my own design workflow: prompts scattered across chats and notes, drafts lost after interruptions, and repeated work when switching AI platforms. I wanted a small and immediately usable workspace rather than another complex application.
             </p>
         </div>
     </section>
@@ -283,11 +309,11 @@
     <!-- What I Built -->
     <section class="content-section fade-section">
         <div class="container">
-            <p class="section-label">What I Built</p>
+            <p class="section-label">First Version — Personal Workspace</p>
             <ul class="features-list">
                 <li>
                     <span class="feature-name">Draft Autosave</span>
-                    <span class="feature-desc">— Text saves locally in real time. Network drops don't cost you work.</span>
+                    <span class="feature-desc">— Text is saved locally as the draft changes, reducing the risk of losing work during interruptions.</span>
                 </li>
                 <li>
                     <span class="feature-name">Platform Tagging</span>
@@ -305,12 +331,19 @@
         </div>
     </section>
 
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">Iteration — Food Prompt Library</p>
+            <p class="section-body">During my AIGC internship, the underlying problem became more specific: storing a complete prompt was not enough when product, scenario, and production constraints changed repeatedly. I identified reusable components and extended PromptDeck with a separate food-image prompt composer.</p><ol class="case-steps"><li><strong>Separate reusable components</strong><span>Organize prompt components by product, scene, side-dish strategy, and packaging constraints.</span></li><li><strong>Compose from selections</strong><span>The extension supports three product types and four scene types; selected modules are assembled into a prompt.</span></li><li><strong>Reuse without duplication</strong><span>The user can copy the composed prompt, keeping reusable logic separate from the individual template.</span></li></ol><p class="case-note">This extension represents a refinement of the tool's scope, not a multi-user platform or a commercial deployment. <a href="https://github.com/li-dlinseektime/promptdeck/blob/main/food-aigc/index.html">View implementation ↗</a>.</p>
+        </div>
+    </section>
+
     <!-- What I Didn't Build -->
     <section class="content-section fade-section">
         <div class="container">
             <p class="section-label">Intentional Constraints</p>
             <p class="section-body">
-                No user accounts. No cloud sync. No AI API calls. No auto-categorization. Every feature cut was a deliberate decision to keep the tool lightweight, private, and instantly usable without setup. The target user doesn't want another SaaS subscription—they want something that works offline, immediately.
+                The project has no accounts, backend, cloud sync, or model API calls at runtime. The workspace stores data locally. The limitation is intentional for the first version, although cross-device workflow and richer asset management remain unresolved.
             </p>
         </div>
     </section>
@@ -320,7 +353,7 @@
         <div class="container">
             <p class="section-label">What I Learned</p>
             <p class="section-body">
-                This was my first end-to-end product build. I identified the problem from my own workflow, surveyed what existed, defined the MVP scope, and shipped a working tool in one week using vibe coding (VS Code + Cline + DeepSeek API). The LA template pack is the moat—it's the part no generic tool would think to build, and the part that makes this tool specific enough to be useful. The habit of turning messy information into structured systems—first developed in this research—is what PromptDeck is built on.
+                This was my first personal product prototype. I identified the problem, defined a limited feature set, and shipped a functional front end with AI-assisted development. The internship extension exposed a different need: not just collecting prompts, but designing how they could be assembled and reused. That shift from storage to structured reuse was the most useful lesson.
             </p>
         </div>
     </section>
