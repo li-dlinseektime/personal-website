@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市荒野感知研究 · 李东霖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F4F0;
+            color: #1A1A1A;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: #F5F4F0;
+            padding: 24px 0;
+        }
+
+        .nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1A1A1A;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1A1A1A;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        #header {
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        /* Content sections */
+        .content-section {
+            padding: 60px 0;
+            border-top: 1px solid #E0DED8;
+        }
+
+        .content-section:first-of-type {
+            border-top: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-body {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        /* Data Cards */
+        .data-cards {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+        }
+
+        .data-card {
+            flex: 1;
+            text-align: center;
+            padding: 0 16px;
+            border-right: 1px solid #E0DED8;
+        }
+
+        .data-card:last-child {
+            border-right: none;
+        }
+
+        .data-card-number {
+            font-size: 48px;
+            font-weight: 300;
+            color: #4A5C45;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .data-card-label {
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.4;
+        }
+
+        /* Pipeline */
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .pipeline-node {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .pipeline-node + .pipeline-node {
+            margin-top: 0;
+        }
+
+        .pipeline-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #4A5C45;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pipeline-line {
+            width: 2px;
+            background-color: #E0DED8;
+            margin: 0 auto;
+            height: 32px;
+            flex-shrink: 0;
+            margin-left: 17px;
+        }
+
+        .pipeline-content {
+            padding-top: 6px;
+            padding-bottom: 24px;
+        }
+
+        .pipeline-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 4px;
+        }
+
+        .pipeline-desc {
+            font-size: 13px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.6;
+        }
+
+        /* Framework boxes */
+        .framework-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .framework-box {
+            border: 1px solid #E0DED8;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .framework-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 2px;
+        }
+
+        .framework-subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            margin-bottom: 16px;
+        }
+
+        .framework-list {
+            list-style: none;
+        }
+
+        .framework-list li {
+            font-size: 13px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 4px 0;
+            border-bottom: 1px solid #E0DED8;
+        }
+
+        .framework-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Bar chart */
+        .bar-chart {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .bar-label {
+            font-size: 13px;
+            font-weight: 400;
+            color: #1A1A1A;
+            width: 100px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 20px;
+            background-color: #E0DED8;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background-color: #4A5C45;
+            transition: width 0.6s ease;
+        }
+
+        .bar-value {
+            font-size: 13px;
+            font-weight: 400;
+            color: #6B6B6B;
+            width: 48px;
+            flex-shrink: 0;
+        }
+
+        /* Cross-cultural comparison */
+        .comparison-legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .comparison-grid {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .comparison-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .comparison-label {
+            font-size: 13px;
+            font-weight: 400;
+            color: #1A1A1A;
+            width: 90px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .comparison-bars {
+            flex: 1;
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .comparison-bar {
+            height: 20px;
+            transition: width 0.6s ease;
+        }
+
+        .comparison-bar.cn {
+            background-color: #4A5C45;
+        }
+
+        .comparison-bar.en {
+            background-color: #8BA888;
+        }
+
+        .comparison-values {
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 400;
+            color: #6B6B6B;
+            width: 60px;
+            flex-shrink: 0;
+        }
+
+        /* Key Findings */
+        .finding {
+            margin-bottom: 40px;
+        }
+
+        .finding:last-child {
+            margin-bottom: 0;
+        }
+
+        .finding-number {
+            font-size: 64px;
+            font-weight: 300;
+            color: #4A5C45;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .finding-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+
+        .finding-desc {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer-tech {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 60px 24px 8px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 0 0 40px;
+        }
+
+        /* Fade-in on scroll (Intersection Observer) */
+        .fade-section:not(.in-viewport) {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.in-viewport {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    
+        /* Small-screen readability and reduced motion */
+        @media (max-width: 540px) {
+            #header { padding: 110px 0 42px; }
+            .header-title { font-size: 34px; line-height: 1.18; }
+            .header-links, .about-links { flex-wrap: wrap; }
+            .content-section { padding: 40px 0; }
+            .features-list li { flex-direction: column; gap: 4px; }
+            .feature-name { white-space: normal; }
+            .screenshots-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-section, .fade-section:not(.in-viewport) {
+                opacity: 1; transform: none; transition: none;
+            }
+        }
+        .case-steps { list-style: none; margin-top: 22px; counter-reset: step; }
+        .case-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid #E0DED8; counter-increment: step; }
+        .case-steps li::before { content: counter(step, decimal-leading-zero); font-size: 12px; color: #4A5C45; font-weight: 500; grid-row: span 2; padding-top: 3px; }
+        .case-steps strong { font-size: 15px; font-weight: 500; }
+        .case-steps span { font-size: 14px; color: #6B6B6B; line-height: 1.65; grid-column: 2; }
+        .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
+        .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
+        .case-subhead:first-of-type { margin-top: 0; }
+        .section-body a, .case-note a { color: #4A5C45; }
+
+        .framework-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .data-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px 0; }
+        .data-card { min-width: 0; }
+        .data-card:nth-child(2n) { border-right: none; }
+        .data-card-number { font-size: clamp(29px, 6vw, 44px); }
+        .comparison-bars { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+        .comparison-bar { height: 16px; flex-shrink: 0; }
+        .comparison-values { flex-direction: column; gap: 4px; width: 36px; line-height: 16px; }
+        @media (max-width: 540px) {
+            .data-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .framework-grid { grid-template-columns: 1fr; }
+            .comparison-row, .bar-row { gap: 8px; }
+            .comparison-label, .bar-label { width: 82px; overflow-wrap: break-word; }
+            .comparison-values { width: 24px; }
+            .comparison-label, .bar-label { font-size: 12px; }
+            .comparison-values span { font-size: 11px; }
+        }
+    
+        /* Language switch: same-page translation */
+        .nav-links .language-switch { color: #4A5C45; font-weight: 500; white-space: nowrap; }
+        .nav-links .language-switch:focus-visible { outline: 2px solid #4A5C45; outline-offset: 4px; }
+        @media (max-width: 420px) {
+            .nav-inner { padding: 0 16px; gap: 8px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 13px; white-space: nowrap; }
+        }
+
+        /* Chinese typography, using local system fonts for fast rendering */
+        html[lang="zh-CN"] body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+            line-height: 1.75;
+        }
+        html[lang="zh-CN"] .hero-title,
+        html[lang="zh-CN"] .header-title { letter-spacing: 0; line-height: 1.35; font-weight: 400; text-wrap: balance; }
+        html[lang="zh-CN"] .section-body,
+        html[lang="zh-CN"] .project-desc,
+        html[lang="zh-CN"] .project-desc-extended,
+        html[lang="zh-CN"] .body-content { overflow-wrap: anywhere; }
+        html[lang="zh-CN"] .hero-title { font-size: clamp(34px, 6vw, 58px); }
+        html[lang="zh-CN"] .nav-name { letter-spacing: 0.06em; white-space: nowrap; }
+        html[lang="zh-CN"] .lightbox-info { font-family: inherit; }
+        html[lang="zh-CN"] svg text { font-family: inherit; }
+    </style>
+    <link rel="alternate" hreflang="en" href="../wilderness.html">
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">李东霖</a>
+            <div class="nav-links">
+                <a href="index.html">← 返回</a>
+                <a class="language-switch" href="../wilderness.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section id="header">
+        <div class="container">
+            <p class="header-tag">数据分析 · 2024–2025</p>
+            <h1 class="header-title">城市荒野感知：从用户评论中提取洞察</h1>
+            <p class="header-subtitle">中英文评论能够告诉我们，人们如何感知城市荒野？</p>
+        </div>
+    </section>
+
+    <!-- Why This Project -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">研究背景</p>
+            <p class="section-body">
+                许多城市荒野空间每天都被人们在线讨论，而传统规划研究仍较多依赖问卷和专家判断。我希望探索，大规模的公众表达是否能够揭示传统方法容易遗漏的感知模式。
+            </p>
+        </div>
+    </section>
+
+    <!-- Data Cards -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">数据集</p>
+            <div class="data-cards">
+                <div class="data-card">
+                    <p class="data-card-number">67,000+</p>
+                    <p class="data-card-label">早期数据集记录</p>
+                </div>
+                <div class="data-card">
+                    <p class="data-card-number">32,568</p>
+                    <p class="data-card-label">有效分析评论</p>
+                </div>
+                <div class="data-card">
+                    <p class="data-card-number">138</p>
+                    <p class="data-card-label">语义主题</p>
+                </div>
+                <div class="data-card">
+                    <p class="data-card-number">30</p>
+                    <p class="data-card-label">城市荒野样地</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Pipeline -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">研究流程</p>
+            <div class="pipeline">
+                <div class="pipeline-node">
+                    <div class="pipeline-circle">1</div>
+                    <div class="pipeline-content">
+                        <p class="pipeline-name">数据获取</p>
+                        <p class="pipeline-desc">来自大众点评与 TripAdvisor 的早期数据集，包含 67,000 余条记录</p>
+                    </div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-node">
+                    <div class="pipeline-circle">2</div>
+                    <div class="pipeline-content">
+                        <p class="pipeline-name">数据预处理</p>
+                        <p class="pipeline-desc">数据处理后的最终分析样本：16,594 条中文与 15,974 条英文有效评论</p>
+                    </div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-node">
+                    <div class="pipeline-circle">3</div>
+                    <div class="pipeline-content">
+                        <p class="pipeline-name">主题建模</p>
+                        <p class="pipeline-desc">BERTopic 多语言文本嵌入（all-MiniLM-L12-v2 / text2vec-base-multilingual）</p>
+                    </div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-node">
+                    <div class="pipeline-circle">4</div>
+                    <div class="pipeline-content">
+                        <p class="pipeline-name">138 个主题</p>
+                        <p class="pipeline-desc">通过 UMAP 与 HDBSCAN 进行语义聚类，再经人工审查与归并</p>
+                    </div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-node">
+                    <div class="pipeline-circle">5</div>
+                    <div class="pipeline-content">
+                        <p class="pipeline-name">编码框架</p>
+                        <p class="pipeline-desc">基于 PMT / WA / PD / TC 四维体系进行人工编码</p>
+                    </div>
+                </div>
+                <div class="pipeline-line"></div>
+                <div class="pipeline-node">
+                    <div class="pipeline-circle">6</div>
+                    <div class="pipeline-content">
+                        <p class="pipeline-name">统计分析</p>
+                        <p class="pipeline-desc">描述性统计、卡方检验与 t 检验、探索性多项 Logistic 回归</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Label Framework -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">感知编码框架</p>
+            <p class="section-body" style="margin-bottom: 24px;">
+                结合已有感知研究框架，构建四维标签体系并对 138 个语义主题进行人工编码，将定性表达转化为可分析的类别和强度评分。
+            </p>
+            <div class="framework-grid">
+                <div class="framework-box">
+                    <p class="framework-title">PMT</p>
+                    <p class="framework-subtitle">场所意义类型</p>
+                    <ul class="framework-list">
+                        <li>游憩</li>
+                        <li>功能</li>
+                        <li>审美</li>
+                        <li>象征</li>
+                        <li>社交</li>
+                        <li>精神</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <p class="framework-title">WA</p>
+                    <p class="framework-subtitle">荒野属性</p>
+                    <ul class="framework-list">
+                        <li>自然性</li>
+                        <li>开敞性</li>
+                        <li>生物多样性</li>
+                        <li>其他属性</li>
+                        <li>野性</li>
+                        <li>偏远性</li>
+                        <li>崎岖性</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <p class="framework-title">PD</p>
+                    <p class="framework-subtitle">感知维度</p>
+                    <ul class="framework-list">
+                        <li>情感</li>
+                        <li>认知</li>
+                        <li>审美</li>
+                        <li>实践</li>
+                    </ul>
+                </div>
+                <div class="framework-box">
+                    <p class="framework-title">TC</p>
+                    <p class="framework-subtitle">主题类型</p>
+                    <ul class="framework-list">
+                        <li>荒野</li>
+                        <li>半荒野</li>
+                        <li>非荒野</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PMT Distribution -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">138 个主题的场所意义分布</p>
+            <p class="section-body" style="margin-bottom: 20px;">比例以已分类的主题为统计单位，并非单条评论或用户的占比。</p>
+            <div class="bar-chart">
+                <div class="bar-row">
+                    <span class="bar-label">游憩</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 34.8%"></div></div>
+                    <span class="bar-value">34.8%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">功能</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 22.4%"></div></div>
+                    <span class="bar-value">22.4%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">审美</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 21.0%"></div></div>
+                    <span class="bar-value">21.0%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">象征</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 14.5%"></div></div>
+                    <span class="bar-value">14.5%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">社交</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 4.3%"></div></div>
+                    <span class="bar-value">4.3%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">精神</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 2.9%"></div></div>
+                    <span class="bar-value">2.9%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross-Cultural Comparison -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">中英文主题对比</p>
+            <p class="section-body" style="margin-bottom: 24px;">
+                下图展示部分场所意义类别的主题数量。场所意义整体分布的差异未达统计显著（p=0.0663）；另一项检验显示荒野主题类型分布存在差异（χ²=8.54，p=0.014）。
+            </p>
+            <div class="comparison-legend">
+                <div class="legend-item">
+                    <div class="legend-swatch" style="background-color: #4A5C45;"></div>
+                    中文
+                </div>
+                <div class="legend-item">
+                    <div class="legend-swatch" style="background-color: #8BA888;"></div>
+                    英文
+                </div>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-row">
+                    <span class="comparison-label">游憩</span>
+                    <div class="comparison-bars">
+                        <div class="comparison-bar cn" style="width: 77.78%"></div>
+                        <div class="comparison-bar en" style="width: 100.0%"></div>
+                    </div>
+                    <div class="comparison-values">
+                        <span>21</span>
+                        <span>27</span>
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <span class="comparison-label">审美</span>
+                    <div class="comparison-bars">
+                        <div class="comparison-bar cn" style="width: 70.37%"></div>
+                        <div class="comparison-bar en" style="width: 37.04%"></div>
+                    </div>
+                    <div class="comparison-values">
+                        <span>19</span>
+                        <span>10</span>
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <span class="comparison-label">精神</span>
+                    <div class="comparison-bars">
+                        <div class="comparison-bar cn" style="width: 14.81%"></div>
+                        <div class="comparison-bar en" style="width: 0.0%"></div>
+                    </div>
+                    <div class="comparison-values">
+                        <span>4</span>
+                        <span>0</span>
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <span class="comparison-label">社交</span>
+                    <div class="comparison-bars">
+                        <div class="comparison-bar cn" style="width: 3.7%"></div>
+                        <div class="comparison-bar en" style="width: 18.52%"></div>
+                    </div>
+                    <div class="comparison-values">
+                        <span>1</span>
+                        <span>5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Findings -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">主要发现</p>
+
+            <div class="finding">
+                <p class="finding-number">01</p>
+                <p class="finding-title">游憩主题较为突出</p>
+                <p class="finding-desc">
+                    游憩与功能主题的占比较高。138 个主题中，半荒野主题占 60.9%，纯荒野主题仅占 3.6%。这一结果描述的是提取出的主题构成，而非所有公众态度的比例。
+                </p>
+            </div>
+
+            <div class="finding">
+                <p class="finding-number">02</p>
+                <p class="finding-title">不同语言组之间的差异</p>
+                <p class="finding-desc">
+                    中英文组在荒野主题类型分布上存在差异（p=0.014）。语言和平台不能直接代表国籍或文化，需结合研究情境解释这一差异。
+                </p>
+            </div>
+
+            <div class="finding">
+                <p class="finding-number">03</p>
+                <p class="finding-title">探索性回归分析</p>
+                <p class="finding-desc">
+                    以四个感知维度开展的探索性多项 Logistic 回归，在 138 个主题的分析中报告了 75% 的准确率。现有稿件尚不能证明样本外预测性能或因果关系。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">实践复盘</p>
+            <p class="section-body">
+                这项研究让我积累了将非结构化用户表达转化为结构化、可解释分析框架的经验。相关方法可以迁移至产品用户反馈分析：识别高频主题、设计编码体系、对比不同群体并检验解释是否可靠。该项目为学术研究，而非商业化用户反馈分析系统或独立的情感分类项目。
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <p class="footer-tech">未发表研究稿 · BERTopic、人工编码及统计分析 · 2024–2025</p>
+    <p class="footer">© 2026 李东霖</p>
+
+    <script>
+        (function() {
+            // Intersection Observer for fade-in sections (triggers every time)
+            const sections = document.querySelectorAll('.fade-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-viewport');
+                        } else {
+                            entry.target.classList.remove('in-viewport');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('in-viewport'));
+            }
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早期景观设计作品 · 李东霖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F4F0;
+            color: #1A1A1A;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: #F5F4F0;
+            padding: 24px 0;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1A1A1A;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1A1A1A;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        #header {
+            padding: 140px 0 60px;
+        }
+
+        .header-title {
+            font-size: 36px;
+            font-weight: 300;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        /* Projects Grid */
+        #projects {
+            padding: 0 0 80px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .project-item {
+            text-align: left;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #E0DED8;
+        }
+
+        .project-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .project-image-wrap {
+            width: 100%;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .project-image-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #E0DED8;
+        }
+
+        .project-image-wrap + .project-image-wrap {
+            margin-top: 8px;
+        }
+
+        .project-meta {
+            font-size: 12px;
+            font-weight: 400;
+            color: #4A5C45;
+            margin-bottom: 4px;
+        }
+
+        .project-meta .accent {
+            color: #4A5C45;
+            font-weight: 500;
+        }
+
+        .project-name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .project-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1A1A1A;
+        }
+
+        .project-tag {
+            font-size: 11px;
+            font-weight: 400;
+            color: #6B6B6B;
+            border: 1px solid #6B6B6B;
+            padding: 2px 6px;
+            line-height: 1.4;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        .project-desc-extended {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 40px 0;
+        }
+
+        /* Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 40px;
+            cursor: pointer;
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-inner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            max-width: 1100px;
+            width: 100%;
+            max-height: 90vh;
+            cursor: default;
+        }
+
+        .lightbox-arrow {
+            font-size: 32px;
+            color: #fff;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 8px;
+            transition: opacity 0.2s ease;
+            line-height: 1;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lightbox-arrow:hover {
+            opacity: 0.6;
+        }
+
+        .lightbox-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lightbox-image {
+            flex: 0 0 60%;
+            max-width: 60%;
+            max-height: 80vh;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .lightbox-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-image img + img {
+            margin-top: 8px;
+        }
+
+        .lightbox-info {
+            flex: 1;
+            color: #F5F4F0;
+            padding-top: 4px;
+            min-width: 0;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 28px;
+            color: #F5F4F0;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            line-height: 1;
+            transition: opacity 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            opacity: 0.7;
+        }
+
+        .lightbox-meta {
+            font-size: 12px;
+            font-weight: 400;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .lightbox-meta .accent {
+            color: #4A5C45;
+            font-weight: 500;
+        }
+
+        .lightbox-name {
+            font-size: 22px;
+            font-weight: 500;
+            color: #F5F4F0;
+            margin-bottom: 12px;
+        }
+
+        .lightbox-desc {
+            font-size: 14px;
+            font-weight: 400;
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 720px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .lightbox-overlay { padding: 12px; }
+            .lightbox-inner { gap: 4px; }
+            .lightbox-close { top: 10px; right: 12px; width: 44px; height: 44px; }
+            .lightbox-arrow { min-width: 36px; }
+            .lightbox-content { flex-direction: column; gap: 18px; }
+            .lightbox-image { flex: none; width: 100%; max-width: 100%; }
+            .lightbox-image img { height: auto; max-height: 50vh; }
+            .lightbox-info { max-height: 28vh; overflow-y: auto; }
+            .lightbox-name { font-size: 18px; }
+        }
+
+        /* Fade-in on scroll (Intersection Observer) */
+        .fade-section:not(.in-viewport) {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.in-viewport {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-section:not(.in-viewport) { opacity: 1; transform: none; }
+            .lightbox-overlay { transition: none; }
+        }
+    
+        /* Language switch: same-page translation */
+        .nav-links .language-switch { color: #4A5C45; font-weight: 500; white-space: nowrap; }
+        .nav-links .language-switch:focus-visible { outline: 2px solid #4A5C45; outline-offset: 4px; }
+        @media (max-width: 420px) {
+            .nav-inner { padding: 0 16px; gap: 8px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 13px; white-space: nowrap; }
+        }
+
+        /* Chinese typography, using local system fonts for fast rendering */
+        html[lang="zh-CN"] body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+            line-height: 1.75;
+        }
+        html[lang="zh-CN"] .hero-title,
+        html[lang="zh-CN"] .header-title { letter-spacing: 0; line-height: 1.35; font-weight: 400; text-wrap: balance; }
+        html[lang="zh-CN"] .section-body,
+        html[lang="zh-CN"] .project-desc,
+        html[lang="zh-CN"] .project-desc-extended,
+        html[lang="zh-CN"] .body-content { overflow-wrap: anywhere; }
+        html[lang="zh-CN"] .hero-title { font-size: clamp(34px, 6vw, 58px); }
+        html[lang="zh-CN"] .nav-name { letter-spacing: 0.06em; white-space: nowrap; }
+        html[lang="zh-CN"] .lightbox-info { font-family: inherit; }
+        html[lang="zh-CN"] svg text { font-family: inherit; }
+    </style>
+    <link rel="alternate" hreflang="en" href="../archive.html">
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">李东霖</a>
+            <div class="nav-links">
+                <a href="index.html">← 返回首页</a>
+                <a class="language-switch" href="../archive.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section id="header">
+        <div class="container">
+            <h1 class="header-title">早期景观设计作品</h1>
+            <p class="header-subtitle">风景园林阶段精选作品 · 东北林业大学及浙江大学 · 2022–2024</p>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="fade-section">
+        <div class="container">
+            <div class="projects-grid">
+
+                <!-- Project 1 - full width -->
+                <div class="project-item full-width" data-project="0">
+                    <div class="project-image-wrap">
+                        <img src="../images/1-1.jpg" alt="Forest Awakening｜森林唤醒" loading="lazy" style="max-height: 400px; object-fit: cover; width: 100%;">
+                    </div>
+                    <p class="project-meta"><span class="accent">01</span> · 2024</p>
+                    <p class="project-name">Forest Awakening｜森林唤醒</p>
+                    <p class="project-desc">黑龙江森林康养度假区设计</p>
+                    <p class="project-desc-extended">基于唤醒理论设计森林康养度假区，通过森林浴、感官步道和生态住宿等空间，组织森林沉浸、社交唤醒与恢复性休憩三类活动。</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-item" data-project="1">
+                    <div class="project-image-wrap">
+                        <img src="../images/2-bv.jpg" alt="群力西部中心公园" loading="lazy">
+                    </div>
+                    <div class="project-image-wrap">
+                        <img src="../images/2-ren1.jpg" alt="群力西部中心公园" loading="lazy">
+                    </div>
+                    <p class="project-meta"><span class="accent">02</span> · 2024</p>
+                    <p class="project-name">群力西部中心公园</p>
+                    <p class="project-desc">哈尔滨工业棕地修复与公园设计</p>
+                    <p class="project-desc-extended">面向哈尔滨后工业场地的生态修复与中心公园设计，提出恢复生态功能的景观策略，同时为周边居民提供日常游憩空间。</p>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-item" data-project="2">
+                    <div class="project-image-wrap">
+                        <img src="../images/3-E5.jpg" alt="校园绿地系统" loading="lazy">
+                    </div>
+                    <p class="project-meta"><span class="accent">03</span> · 2023</p>
+                    <p class="project-name">校园绿地系统</p>
+                    <p class="project-desc">东北林业大学校园景观有机生长的五维规划框架</p>
+                    <p class="project-desc-extended">围绕东北林业大学校园绿地网络，构建便捷、高效、生态、能源与情感五维规划框架，针对六项核心空间问题提出三个生长阶段的实施路径。</p>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-item" data-project="3">
+                    <div class="project-image-wrap">
+                        <img src="../images/4-bv.jpg" alt="校园开放空间" loading="lazy">
+                    </div>
+                    <p class="project-meta"><span class="accent">04</span> · 2023</p>
+                    <p class="project-name">校园开放空间</p>
+                    <p class="project-desc">校园休闲景观设计</p>
+                    <p class="project-desc-extended">以开放的校园休闲景观为对象，关注支持学生日常活动的灵活多用途空间、生态廊道及季节性活动。</p>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-item" data-project="4">
+                    <div class="project-image-wrap">
+                        <img src="../images/5-ren1.jpg" alt="汤山古镇更新" loading="lazy">
+                    </div>
+                    <div class="project-image-wrap">
+                        <img src="../images/5-ren2.jpg" alt="汤山古镇更新" loading="lazy">
+                    </div>
+                    <p class="project-meta"><span class="accent">05</span> · 2025</p>
+                    <div class="project-name-row">
+                        <span class="project-name">汤山古镇更新</span>
+                        <span class="project-tag">小组项目</span>
+                    </div>
+                    <p class="project-desc">南京历史古镇城市更新设计</p>
+                    <p class="project-desc-extended">小组项目。围绕南京汤山古镇的城市更新，平衡历史遗产保护与现代公共空间活化，提出文化节点网络与步行友好的街道空间方案。</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <p class="footer">© 2026 李东霖</p>
+
+    <!-- Lightbox -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+        <div class="lightbox-inner">
+            <button class="lightbox-arrow" id="lightboxPrev" aria-label="上一张">‹</button>
+            <div class="lightbox-content">
+                <div class="lightbox-image" id="lightboxImage"></div>
+                <div class="lightbox-info" id="lightboxInfo"></div>
+            </div>
+            <button class="lightbox-arrow" id="lightboxNext" aria-label="下一张">›</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Intersection Observer for fade-in sections (triggers every time)
+            const sections = document.querySelectorAll('.fade-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-viewport');
+                        } else {
+                            entry.target.classList.remove('in-viewport');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('in-viewport'));
+            }
+
+            // Lightbox — each project is its own gallery
+            const projectGalleries = [
+                { meta: '<span class="accent">01</span> · 2024', name: 'Forest Awakening｜森林唤醒', desc: '黑龙江森林康养度假区设计' },
+                { meta: '<span class="accent">02</span> · 2024', name: '群力西部中心公园', desc: '哈尔滨工业棕地修复与公园设计' },
+                { meta: '<span class="accent">03</span> · 2023', name: '校园绿地系统', desc: '东北林业大学校园景观有机生长的五维规划框架' },
+                { meta: '<span class="accent">04</span> · 2023', name: '校园开放空间', desc: '校园休闲景观设计' },
+                { meta: '<span class="accent">05</span> · 2025', name: '汤山古镇更新', desc: '南京历史古镇城市更新设计' }
+            ];
+
+            const overlay = document.getElementById('lightbox');
+            const closeBtn = document.getElementById('lightboxClose');
+            const prevBtn = document.getElementById('lightboxPrev');
+            const nextBtn = document.getElementById('lightboxNext');
+            const imageContainer = document.getElementById('lightboxImage');
+            const infoContainer = document.getElementById('lightboxInfo');
+            let activeProject = null;   // current gallery object
+            let currentIndex = 0;       // index within that gallery's images array
+
+            function renderLightbox() {
+                if (!activeProject) return;
+
+                const images = activeProject.images;
+
+                // Show/hide arrows based on image count
+                prevBtn.style.display = images.length > 1 ? '' : 'none';
+                nextBtn.style.display = images.length > 1 ? '' : 'none';
+
+                // Build images HTML — show only the current one
+                imageContainer.innerHTML = '<img src="' + images[currentIndex] + '" alt="' + activeProject.name + '">';
+
+                // Build info HTML (fixed per project, doesn't change with image)
+                infoContainer.innerHTML =
+                    '<p class="lightbox-meta">' + activeProject.meta + '</p>' +
+                    '<p class="lightbox-name">' + activeProject.name + '</p>' +
+                    '<p class="lightbox-desc">' + activeProject.desc + '</p>';
+            }
+
+            function openLightbox(projectIndex, images, imageIndex) {
+                const gallery = projectGalleries[projectIndex];
+                if (!gallery) return;
+                activeProject = { ...gallery, images };
+                currentIndex = imageIndex;
+                renderLightbox();
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                activeProject = null;
+            }
+
+            function goPrev() {
+                if (!activeProject || activeProject.images.length <= 1) return;
+                currentIndex = (currentIndex - 1 + activeProject.images.length) % activeProject.images.length;
+                renderLightbox();
+            }
+
+            function goNext() {
+                if (!activeProject || activeProject.images.length <= 1) return;
+                currentIndex = (currentIndex + 1) % activeProject.images.length;
+                renderLightbox();
+            }
+
+            // Click on project images
+            document.querySelectorAll('.project-item').forEach(item => {
+                const index = parseInt(item.getAttribute('data-project'), 10);
+                const wraps = Array.from(item.querySelectorAll('.project-image-wrap'));
+                const images = wraps.map(wrap => wrap.querySelector('img').src);
+                wraps.forEach((wrap, imageIndex) => {
+                    wrap.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openLightbox(index, images, imageIndex);
+                    });
+                });
+            });
+
+            // Close on × button
+            closeBtn.addEventListener('click', closeLightbox);
+
+            // Close on overlay background click
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    closeLightbox();
+                }
+            });
+
+            // Arrow buttons
+            prevBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                goPrev();
+            });
+
+            nextBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                goNext();
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (!overlay.classList.contains('active')) return;
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowLeft') {
+                    goPrev();
+                } else if (e.key === 'ArrowRight') {
+                    goNext();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

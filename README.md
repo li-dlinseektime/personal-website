@@ -14,6 +14,13 @@ Personal portfolio website built with plain HTML, CSS, and JavaScript.
 - `about.html` — About page with photos and side projects
 - `archive.html` — Earlier landscape architecture work (2022–2024)
 
+## Languages
+
+- English: existing root pages (original URLs preserved).
+- 简体中文: corresponding static pages under `zh/`, starting at `zh/index.html`.
+- Each page links directly to its equivalent in the other language. Both languages use the same image assets in `images/`. External project sites have their own language support.
+- When changing a case, update both language versions.
+
 ## Stack
 
 - HTML / CSS / JavaScript (no frameworks)

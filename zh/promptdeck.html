@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptDeck · 李东霖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F4F0;
+            color: #1A1A1A;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: #F5F4F0;
+            padding: 24px 0;
+        }
+
+        .nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1A1A1A;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1A1A1A;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        #header {
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            margin-bottom: 32px;
+        }
+
+        .header-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .header-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+            text-decoration: none;
+            border: 1px solid #1A1A1A;
+            padding: 8px 16px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .header-links a:hover {
+            background-color: #1A1A1A;
+            color: #fff;
+        }
+
+        /* Screenshots */
+        #screenshots {
+            padding: 0 0 80px;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .screenshots-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #E0DED8;
+        }
+
+        /* Content sections */
+        .content-section {
+            padding: 60px 0;
+            border-top: 1px solid #E0DED8;
+        }
+
+        .content-section:first-of-type {
+            border-top: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-body {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        /* Features list */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            gap: 8px;
+            padding: 16px 0;
+            border-bottom: 1px solid #E0DED8;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1A1A1A;
+            white-space: nowrap;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        /* Footer */
+        .footer-tech {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 60px 24px 8px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 0 0 40px;
+        }
+
+        /* Fade-in on scroll (Intersection Observer) */
+        .fade-section:not(.in-viewport) {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.in-viewport {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    
+        /* Small-screen readability and reduced motion */
+        @media (max-width: 540px) {
+            #header { padding: 110px 0 42px; }
+            .header-title { font-size: 34px; line-height: 1.18; }
+            .header-links, .about-links { flex-wrap: wrap; }
+            .content-section { padding: 40px 0; }
+            .features-list li { flex-direction: column; gap: 4px; }
+            .feature-name { white-space: normal; }
+            .screenshots-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-section, .fade-section:not(.in-viewport) {
+                opacity: 1; transform: none; transition: none;
+            }
+        }
+        .case-steps { list-style: none; margin-top: 22px; counter-reset: step; }
+        .case-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid #E0DED8; counter-increment: step; }
+        .case-steps li::before { content: counter(step, decimal-leading-zero); font-size: 12px; color: #4A5C45; font-weight: 500; grid-row: span 2; padding-top: 3px; }
+        .case-steps strong { font-size: 15px; font-weight: 500; }
+        .case-steps span { font-size: 14px; color: #6B6B6B; line-height: 1.65; grid-column: 2; }
+        .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
+        .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
+        .case-subhead:first-of-type { margin-top: 0; }
+        .extension-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+        .section-body a, .case-note a { color: #4A5C45; }
+    
+        /* Language switch: same-page translation */
+        .nav-links .language-switch { color: #4A5C45; font-weight: 500; white-space: nowrap; }
+        .nav-links .language-switch:focus-visible { outline: 2px solid #4A5C45; outline-offset: 4px; }
+        @media (max-width: 420px) {
+            .nav-inner { padding: 0 16px; gap: 8px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 13px; white-space: nowrap; }
+        }
+
+        /* Chinese typography, using local system fonts for fast rendering */
+        html[lang="zh-CN"] body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+            line-height: 1.75;
+        }
+        html[lang="zh-CN"] .hero-title,
+        html[lang="zh-CN"] .header-title { letter-spacing: 0; line-height: 1.35; font-weight: 400; text-wrap: balance; }
+        html[lang="zh-CN"] .section-body,
+        html[lang="zh-CN"] .project-desc,
+        html[lang="zh-CN"] .project-desc-extended,
+        html[lang="zh-CN"] .body-content { overflow-wrap: anywhere; }
+        html[lang="zh-CN"] .hero-title { font-size: clamp(34px, 6vw, 58px); }
+        html[lang="zh-CN"] .nav-name { letter-spacing: 0.06em; white-space: nowrap; }
+        html[lang="zh-CN"] .lightbox-info { font-family: inherit; }
+        html[lang="zh-CN"] svg text { font-family: inherit; }
+    </style>
+    <link rel="alternate" hreflang="en" href="../promptdeck.html">
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">李东霖</a>
+            <div class="nav-links">
+                <a href="index.html">← 返回</a>
+                <a class="language-switch" href="../promptdeck.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section id="header">
+        <div class="container">
+            <p class="header-tag">产品原型 · 2026</p>
+            <h1 class="header-title">PromptDeck</h1>
+            <p class="header-subtitle">从个人提示词管理到模块化复用</p>
+            <div class="header-links">
+                <a href="https://li-dlinseektime.github.io/promptdeck/">在线体验 ↗</a>
+                <a href="https://github.com/li-dlinseektime/promptdeck">GitHub ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="fade-section">
+        <div class="container">
+            <div class="screenshots-grid">
+                <img src="../images/pd-1.png" alt="PromptDeck 界面截图 1" loading="lazy">
+                <img src="../images/pd-2.png" alt="PromptDeck 界面截图 2" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">问题来源</p>
+            <p class="section-body">
+                需求源于我自己的设计工作流：提示词散落在不同对话和笔记里，中断后容易丢失草稿，切换 AI 平台时又需要重复整理。我想做的是一个轻量、可以立刻使用的工作台，而不是另一个复杂的应用。
+            </p>
+        </div>
+    </section>
+
+    <!-- What I Built -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">初版：个人提示词工作台</p>
+            <ul class="features-list">
+                <li>
+                    <span class="feature-name">草稿自动保存</span>
+                    <span class="feature-desc">— 草稿内容变化时自动保存到本地，降低工作中断后的内容丢失风险。</span>
+                </li>
+                <li>
+                    <span class="feature-name">平台分类</span>
+                    <span class="feature-desc">— 按 Claude、ChatGPT、Midjourney、Gemini 或 Kimi 分类提示词，支持一键筛选。</span>
+                </li>
+                <li>
+                    <span class="feature-name">景观设计模板</span>
+                    <span class="feature-desc">— 内置 5 个风景园林工作流提示词模板，涵盖场地分析、概念生成、植物配置建议、设计评审与文案撰写。</span>
+                </li>
+                <li>
+                    <span class="feature-name">标签与搜索</span>
+                    <span class="feature-desc">— 自定义标签，支持多标签同时筛选，并按标题或内容搜索。</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">迭代：食品图像提示词库</p>
+            <p class="section-body">AIGC 实习让我发现了更具体的需求：当产品、场景和生产约束反复变化时，仅保存完整的提示词已经不够。于是我拆解其中可复用的组件，并在 PromptDeck 上扩展了独立的食品图像提示词组装工具。</p><ol class="case-steps"><li><strong>拆分可复用组件</strong><span>按照产品、场景、配菜策略与包装约束组织提示词组件。</span></li><li><strong>按需组合</strong><span>支持三种产品类型与四类场景；选择对应模块后自动组装提示词。</span></li><li><strong>减少重复编写</strong><span>用户可复制组装好的提示词，将可复用逻辑与单次使用的模板分离。</span></li></ol><p class="case-note">这次扩展是对工具需求的进一步细化，而非多用户平台或商业化部署。
+                <span class="extension-links"><a href="https://li-dlinseektime.github.io/promptdeck/food-aigc/index.html">打开食品提示词库 ↗</a> <a href="https://github.com/li-dlinseektime/promptdeck/blob/main/food-aigc/index.html">查看实现 ↗</a></span></p>
+        </div>
+    </section>
+
+    <!-- What I Didn't Build -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">原型范围与限制</p>
+            <p class="section-body">
+                项目没有账号、后端、云端同步或运行时模型 API 调用，数据存储于本机。这是初版有意控制的实现范围，但跨设备工作流和更丰富的资产管理需求仍未解决。
+            </p>
+        </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">实践复盘</p>
+            <p class="section-body">
+                这是我的第一个个人产品原型。我识别自己的实际问题，明确有限的功能范围，借助 AI 辅助开发完成了可用的前端。实习中的扩展让我发现，提示词管理不仅是收集资产，也需要考虑如何组装和复用。从存储转向结构化复用，是这次实践中最有价值的收获。
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <p class="footer-tech">HTML · CSS · JS · localStorage · 无后端</p>
+    <p class="footer">© 2026 李东霖</p>
+
+    <script>
+        (function() {
+            // Intersection Observer for fade-in sections (triggers every time)
+            const sections = document.querySelectorAll('.fade-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-viewport');
+                        } else {
+                            entry.target.classList.remove('in-viewport');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('in-viewport'));
+            }
+        })();
+    </script>
+
+</body>
+</html>
