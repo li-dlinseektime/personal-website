@@ -7,7 +7,9 @@ Personal portfolio website built with plain HTML, CSS, and JavaScript.
 ## Pages
 
 - `index.html` — Homepage with selected work and background
-- `promptdeck.html` — PromptDeck case study
+- `internship.html` — Applied AI internship case study
+- `research-workflow.html` — AI-assisted research workflow case study
+- `promptdeck.html` — PromptDeck and modular prompt composer case study
 - `wilderness.html` — Urban Wilderness Perception research
 - `about.html` — About page with photos and side projects
 - `archive.html` — Earlier landscape architecture work (2022–2024)
