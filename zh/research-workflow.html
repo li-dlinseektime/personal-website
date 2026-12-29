@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 辅助科研工作流 · 李东霖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F4F0;
+            color: #1A1A1A;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: #F5F4F0;
+            padding: 24px 0;
+        }
+
+        .nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1A1A1A;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1A1A1A;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        #header {
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            margin-bottom: 32px;
+        }
+
+        .header-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .header-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+            text-decoration: none;
+            border: 1px solid #1A1A1A;
+            padding: 8px 16px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .header-links a:hover {
+            background-color: #1A1A1A;
+            color: #fff;
+        }
+
+        /* Screenshots */
+        #screenshots {
+            padding: 0 0 80px;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .screenshots-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #E0DED8;
+        }
+
+        /* Content sections */
+        .content-section {
+            padding: 60px 0;
+            border-top: 1px solid #E0DED8;
+        }
+
+        .content-section:first-of-type {
+            border-top: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-body {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        /* Features list */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            gap: 8px;
+            padding: 16px 0;
+            border-bottom: 1px solid #E0DED8;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1A1A1A;
+            white-space: nowrap;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        /* Footer */
+        .footer-tech {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 60px 24px 8px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 0 0 40px;
+        }
+
+        /* Fade-in on scroll (Intersection Observer) */
+        .fade-section:not(.in-viewport) {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.in-viewport {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    
+        /* Small-screen readability and reduced motion */
+        @media (max-width: 540px) {
+            #header { padding: 110px 0 42px; }
+            .header-title { font-size: 34px; line-height: 1.18; }
+            .header-links, .about-links { flex-wrap: wrap; }
+            .content-section { padding: 40px 0; }
+            .features-list li { flex-direction: column; gap: 4px; }
+            .feature-name { white-space: normal; }
+            .screenshots-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-section, .fade-section:not(.in-viewport) {
+                opacity: 1; transform: none; transition: none;
+            }
+        }
+        .case-steps { list-style: none; margin-top: 22px; counter-reset: step; }
+        .case-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid #E0DED8; counter-increment: step; }
+        .case-steps li::before { content: counter(step, decimal-leading-zero); font-size: 12px; color: #4A5C45; font-weight: 500; grid-row: span 2; padding-top: 3px; }
+        .case-steps strong { font-size: 15px; font-weight: 500; }
+        .case-steps span { font-size: 14px; color: #6B6B6B; line-height: 1.65; grid-column: 2; }
+        .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
+        .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
+        .case-subhead:first-of-type { margin-top: 0; }
+        .section-body a, .case-note a { color: #4A5C45; }
+    
+        /* Language switch: same-page translation */
+        .nav-links .language-switch { color: #4A5C45; font-weight: 500; white-space: nowrap; }
+        .nav-links .language-switch:focus-visible { outline: 2px solid #4A5C45; outline-offset: 4px; }
+        @media (max-width: 420px) {
+            .nav-inner { padding: 0 16px; gap: 8px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 13px; white-space: nowrap; }
+        }
+
+        /* Chinese typography, using local system fonts for fast rendering */
+        html[lang="zh-CN"] body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+            line-height: 1.75;
+        }
+        html[lang="zh-CN"] .hero-title,
+        html[lang="zh-CN"] .header-title { letter-spacing: 0; line-height: 1.35; font-weight: 400; text-wrap: balance; }
+        html[lang="zh-CN"] .section-body,
+        html[lang="zh-CN"] .project-desc,
+        html[lang="zh-CN"] .project-desc-extended,
+        html[lang="zh-CN"] .body-content { overflow-wrap: anywhere; }
+        html[lang="zh-CN"] .hero-title { font-size: clamp(34px, 6vw, 58px); }
+        html[lang="zh-CN"] .nav-name { letter-spacing: 0.06em; white-space: nowrap; }
+        html[lang="zh-CN"] .lightbox-info { font-family: inherit; }
+        html[lang="zh-CN"] svg text { font-family: inherit; }
+    </style>
+    <link rel="alternate" hreflang="en" href="../research-workflow.html">
+</head>
+<body>
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">李东霖</a>
+            <div class="nav-links">
+                <a href="index.html">← 返回</a>
+                <a class="language-switch" href="../research-workflow.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="header">
+        <div class="container">
+            <p class="header-tag">工作流设计 · 2026</p>
+            <h1 class="header-title">AI 辅助科研工作流</h1>
+            <p class="header-subtitle">从长期硕士课题到第二个科研项目的复用</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">问题与范围</p>
+            <p class="section-body">长期科研并非通过一次对话就能完成。研究决策、原始资料、分析脚本和中间产出会持续数月积累，不同工具和 Agent 也可能承担不同任务。我希望设计一套能够持续传递上下文，同时保留决策依据的工作流。</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">首次应用：硕士课题工作流</p>
+            <p class="section-body">最初的需求来自我的历史水系与洪涝韧性研究。我将研究决策与具体执行任务分开，明确各任务的输入和输出边界，并使用 Notion 与 Google Drive 进行上下文管理和工作交接。这样，本地 Agent 无需读取完整的对话历史，也可以执行范围明确的任务。</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">第二次应用：迁移与迭代</p>
+            <p class="section-body">随后，我将这套方法迁移到另一个水治理研究项目。新任务需要更明确的证据结构，因此我设计了六张通过标识符和证据引用相互关联的数据表，借助 GitHub 管理产出版本，并在重要节点加入独立模型评审及人工确认。</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">工作流</p>
+            <ol class="case-steps"><li><strong>定义</strong><span>由人明确科学问题、限制条件、验收标准与任务边界。</span></li><li><strong>执行</strong><span>将具备明确输入和输出的任务交给合适的 Agent 或工具。</span></li><li><strong>结构化</strong><span>将原始资料转化为带有明确证据引用的结构化记录。</span></li><li><strong>分析</strong><span>基于结构化数据展开分析，保留中间产出的可追溯性。</span></li><li><strong>审核</strong><span>通过人工检查与独立模型评审识别问题，确定修订内容。</span></li><li><strong>修订与交接</strong><span>管理交付物版本，传递已有决策、待解问题与下一步任务。</span></li></ol><div class="case-note"><strong>工具与角色分工。</strong> Notion 和 Google Drive 用于上下文管理与工作交接；Git/GitHub 用于项目资产的版本管理；Codex 与 Antigravity 用于执行范围明确的任务。研究决策仍由人工审核负责。</div>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">实际产出与边界</p>
+            <p class="section-body">这套工作流已经用于实际研究任务、证据结构化、数据分析与稿件修订。两次应用说明，任务管理和审查机制可以在不同研究问题间复用。它仍是一套个人科研工作流，而非自主运行的科研平台、多用户 SaaS 产品或科学有效性的保证。</p>
+        </div>
+    </section>
+    <p class="footer-tech">个人工作流实践 · 不展示原始研究资料和未公开发现</p>
+    <p class="footer">© 2026 李东霖</p>
+    <script>
+        (function() {
+            // Intersection Observer for fade-in sections (triggers every time)
+            const sections = document.querySelectorAll('.fade-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-viewport');
+                        } else {
+                            entry.target.classList.remove('in-viewport');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('in-viewport'));
+            }
+        })();
+    </script>
+
+</body>
+</html>

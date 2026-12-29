@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 在真实业务工作流中的应用 · 李东霖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F4F0;
+            color: #1A1A1A;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: #F5F4F0;
+            padding: 24px 0;
+        }
+
+        .nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #1A1A1A;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1A1A1A;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        #header {
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+
+        .header-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            margin-bottom: 32px;
+        }
+
+        .header-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .header-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+            text-decoration: none;
+            border: 1px solid #1A1A1A;
+            padding: 8px 16px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .header-links a:hover {
+            background-color: #1A1A1A;
+            color: #fff;
+        }
+
+        /* Screenshots */
+        #screenshots {
+            padding: 0 0 80px;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .screenshots-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #E0DED8;
+        }
+
+        /* Content sections */
+        .content-section {
+            padding: 60px 0;
+            border-top: 1px solid #E0DED8;
+        }
+
+        .content-section:first-of-type {
+            border-top: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A5C45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-body {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+            line-height: 1.8;
+        }
+
+        /* Features list */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            gap: 8px;
+            padding: 16px 0;
+            border-bottom: 1px solid #E0DED8;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1A1A1A;
+            white-space: nowrap;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            font-weight: 400;
+            color: #6B6B6B;
+        }
+
+        /* Footer */
+        .footer-tech {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 60px 24px 8px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B6B6B;
+            padding: 0 0 40px;
+        }
+
+        /* Fade-in on scroll (Intersection Observer) */
+        .fade-section:not(.in-viewport) {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.in-viewport {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+    
+        /* Small-screen readability and reduced motion */
+        @media (max-width: 540px) {
+            #header { padding: 110px 0 42px; }
+            .header-title { font-size: 34px; line-height: 1.18; }
+            .header-links, .about-links { flex-wrap: wrap; }
+            .content-section { padding: 40px 0; }
+            .features-list li { flex-direction: column; gap: 4px; }
+            .feature-name { white-space: normal; }
+            .screenshots-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-section, .fade-section:not(.in-viewport) {
+                opacity: 1; transform: none; transition: none;
+            }
+        }
+        .case-steps { list-style: none; margin-top: 22px; counter-reset: step; }
+        .case-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid #E0DED8; counter-increment: step; }
+        .case-steps li::before { content: counter(step, decimal-leading-zero); font-size: 12px; color: #4A5C45; font-weight: 500; grid-row: span 2; padding-top: 3px; }
+        .case-steps strong { font-size: 15px; font-weight: 500; }
+        .case-steps span { font-size: 14px; color: #6B6B6B; line-height: 1.65; grid-column: 2; }
+        .case-note { color: #6B6B6B; border-left: 2px solid #C8C6C0; padding-left: 16px; margin-top: 20px; font-size: 14px; line-height: 1.75; }
+        .case-subhead { font-size: 18px; font-weight: 500; margin: 24px 0 8px; }
+        .case-subhead:first-of-type { margin-top: 0; }
+        .section-body a, .case-note a { color: #4A5C45; }
+    
+        /* Language switch: same-page translation */
+        .nav-links .language-switch { color: #4A5C45; font-weight: 500; white-space: nowrap; }
+        .nav-links .language-switch:focus-visible { outline: 2px solid #4A5C45; outline-offset: 4px; }
+        @media (max-width: 420px) {
+            .nav-inner { padding: 0 16px; gap: 8px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 13px; white-space: nowrap; }
+        }
+
+        /* Chinese typography, using local system fonts for fast rendering */
+        html[lang="zh-CN"] body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+            line-height: 1.75;
+        }
+        html[lang="zh-CN"] .hero-title,
+        html[lang="zh-CN"] .header-title { letter-spacing: 0; line-height: 1.35; font-weight: 400; text-wrap: balance; }
+        html[lang="zh-CN"] .section-body,
+        html[lang="zh-CN"] .project-desc,
+        html[lang="zh-CN"] .project-desc-extended,
+        html[lang="zh-CN"] .body-content { overflow-wrap: anywhere; }
+        html[lang="zh-CN"] .hero-title { font-size: clamp(34px, 6vw, 58px); }
+        html[lang="zh-CN"] .nav-name { letter-spacing: 0.06em; white-space: nowrap; }
+        html[lang="zh-CN"] .lightbox-info { font-family: inherit; }
+        html[lang="zh-CN"] svg text { font-family: inherit; }
+    
+        .output-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 500px; margin: 18px 0 0; }
+        .output-examples figure { margin: 0; min-width: 0; }
+        .output-examples img { width: 100%; height: auto; display: block; border: 1px solid #E0DED8; }
+        .output-examples figcaption { font-size: 12px; color: #6B6B6B; margin-top: 3px; }
+        .output-caption { font-size: 12px; color: #6B6B6B; margin-top: 8px; line-height: 1.6; }
+        @media (max-width: 540px) { .output-examples { gap: 6px; } }
+    </style>
+    <link rel="alternate" hreflang="en" href="../internship.html">
+</head>
+<body>
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-name">李东霖</a>
+            <div class="nav-links">
+                <a href="index.html">← 返回</a>
+                <a class="language-switch" href="../internship.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="header">
+        <div class="container">
+            <p class="header-tag">实习经历 · 2026</p>
+            <h1 class="header-title">AI 在真实业务工作流中的应用</h1>
+            <p class="header-subtitle">图像工作流、视频自动化与 AI 应用部署</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">业务背景与职责</p>
+            <p class="section-body">2026 年 6 月至 8 月，我在大希地品牌团队担任 AIGC / AI 应用实习生，围绕食品图像生成、视频混剪自动化与 AI 应用部署开展实践，将业务需求转化为可执行的工作流和原型。</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">图像工作流与质量控制</p>
+            <p class="section-body">将产品保真、日常场景和套图一致性拆解为可控条件，在 ComfyUI 中组合参考图、多模态图像模型与提示词模块，覆盖五种以上产品品类。通过逐组检查产品特征、动作及场景连续性，定位生成问题并迭代流程，沉淀可复用的 <a href="promptdeck.html">Food Prompt Library</a>。</p>
+            <div class="output-examples">
+                <figure><img src="../images/internship-steak-set.jpg" alt="牛排四场景生成套图" width="1405" height="1857" loading="lazy" decoding="async"><figcaption>牛排</figcaption></figure>
+                <figure><img src="../images/internship-fish-set.jpg" alt="鱼排四场景生成套图" width="1405" height="1857" loading="lazy" decoding="async"><figcaption>鱼排</figcaption></figure>
+                <figure><img src="../images/internship-chicken-set.jpg" alt="鸡排四场景生成套图" width="1405" height="1857" loading="lazy" decoding="async"><figcaption>鸡排</figcaption></figure>
+            </div>
+            <p class="output-caption">AI 生成示例 · 每套四个场景：备餐、烹饪、装盘、细节</p>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">视频自动化 · 混剪原型</p>
+            <p class="section-body">从业务成片和本地素材出发，拆解镜头组织、素材类型与剪辑节奏，构建 Python + FFmpeg 自动混剪原型。</p>
+            <ol class="case-steps">
+                <li><strong>拆解业务需求</strong><span>分析参考成片，梳理素材选取、镜头时长和排列规则。</span></li>
+                <li><strong>构建核心流程</strong><span>实现素材扫描、裁剪、静音与片段拼接。</span></li>
+                <li><strong>运行与验证</strong><span>运行本地原型，验证核心媒体处理流程。</span></li>
+            </ol>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">AI 应用部署 · RAGFlow</p>
+            <p class="section-body">为法规知识库搭建运行环境，在 Windows / WSL2 下使用 Docker Compose 完成 RAGFlow 多服务容器化部署。</p>
+            <ol class="case-steps">
+                <li><strong>环境准备</strong><span>配置 WSL2、Docker、Git 及网络环境。</span></li>
+                <li><strong>部署与排障</strong><span>排查镜像与源码版本、服务依赖及连接问题。</span></li>
+                <li><strong>运行与交付</strong><span>检查容器健康状态，验证浏览器访问并交付运行环境。</span></li>
+            </ol>
+        </div>
+    </section>
+    <section class="content-section fade-section">
+        <div class="container">
+            <p class="section-label">实践复盘</p>
+            <p class="section-body">三类业务实践让我逐步形成从需求拆解、工作流设计到原型验证和应用部署的经验，也进一步明确了我对 AI 应用与产品的兴趣。</p>
+        </div>
+    </section>
+    <p class="footer">© 2026 李东霖</p>
+    <script>
+        (function() {
+            // Intersection Observer for fade-in sections (triggers every time)
+            const sections = document.querySelectorAll('.fade-section');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-viewport');
+                        } else {
+                            entry.target.classList.remove('in-viewport');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('in-viewport'));
+            }
+        })();
+    </script>
+
+</body>
+</html>
