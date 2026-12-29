@@ -203,7 +203,8 @@
             transform: translateY(0);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
-    </style>
+            @media (prefers-reduced-motion: reduce) { .fade-section:not(.in-viewport) { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+        @media (max-width: 540px) { .photos-grid { grid-template-columns: 1fr; } .side-grid { grid-template-columns: 1fr; } }    </style>
 </head>
 <body>
 
@@ -221,7 +222,7 @@
     <section id="header">
         <div class="container">
             <h1 class="header-title">About</h1>
-            <p class="header-subtitle">Zhejiang University · Landscape Architecture · Class of 2025</p>
+            <p class="header-subtitle">Zhejiang University · Master’s student · Expected 2028</p>
         </div>
     </section>
 
@@ -241,13 +242,16 @@
         <div class="container">
             <div class="body-content">
                 <p>
-                    I studied landscape architecture for four years, which trained me to read environments—how people move through space, what makes a place feel right or wrong, why some designs hold attention and others don't. That kind of observational habit doesn't turn off when I close a design software.
+                    My undergraduate training in landscape architecture taught me to study complex environments, observe how people interact with them, and translate observations into design decisions. I graduated from Northeast Forestry University and am now pursuing a master’s at Zhejiang University.
                 </p>
                 <p>
-                    Somewhere in my final year, I started noticing how much friction existed between design workflows and AI tools. Prompts getting lost. Research scattered. No tool built with designers in mind. So I built one. That was PromptDeck—my first end-to-end product, shipped in a week.
+                    My work has since expanded beyond design tools: cross-language UGC analysis, a personal prompt-management prototype, applied AI in a brand internship, and human–AI research workflows. I am especially interested in connecting model capabilities with real tasks, data, tools, and human judgment.
                 </p>
                 <p>
-                    I'm now actively transitioning into AI product and applied AI roles. I don't have a traditional tech background, but I have a trained eye, a research mindset, and enough stubbornness to ship things. Currently based in Hangzhou, open to remote.
+                    I am seeking AI product, applied AI, and product management internships where I can learn from real users and business workflows.
+                </p>
+                <p>
+                    My earlier work also includes design and environmental competitions.
                 </p>
             </div>
         </div>
@@ -268,8 +272,8 @@
     <!-- AI Workflow -->
     <section id="ai-workflow" class="fade-section">
         <div class="container">
-            <p class="side-label">Ongoing Experiment</p>
-            <p class="side-desc">Designed and operate a 6-step AI content pipeline — from academic paper to published short video — without traditional editing or recording.</p>
+            <p class="side-label">Earlier Content Experiment · 2026</p>
+            <p class="side-desc">Designed and tested a six-step AI-assisted content pipeline, from academic sources to published short videos.</p>
             <svg width="100%" viewBox="0 0 680 110" role="img" style="margin: 20px 0 8px; display:block;">
                 <title>AI Content Workflow</title>
                 <defs>
