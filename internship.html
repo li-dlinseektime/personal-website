@@ -268,6 +268,13 @@
             .nav-links { gap: 12px; }
             .nav-links a { font-size: 13px; white-space: nowrap; }
         }
+    
+        .output-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 500px; margin: 18px 0 0; }
+        .output-examples figure { margin: 0; min-width: 0; }
+        .output-examples img { width: 100%; height: auto; display: block; border: 1px solid #E0DED8; }
+        .output-examples figcaption { font-size: 12px; color: #6B6B6B; margin-top: 3px; }
+        .output-caption { font-size: 12px; color: #6B6B6B; margin-top: 8px; line-height: 1.6; }
+        @media (max-width: 540px) { .output-examples { gap: 6px; } }
     </style>
     <link rel="alternate" hreflang="zh-CN" href="zh/internship.html">
 </head>
@@ -300,6 +307,12 @@
         <div class="container">
             <p class="section-label">Image Workflow & Quality Control</p>
             <p class="section-body">I translated product fidelity, everyday scenes and visual consistency into controllable inputs. In ComfyUI, I combined image references, multimodal models and modular prompts across more than five product categories. Reviewing each set for product identity, actions and scene continuity helped me identify issues and refine the workflow, leading to a reusable <a href="promptdeck.html">Food Prompt Library</a>.</p>
+            <div class="output-examples">
+                <figure><img src="images/internship-steak-set.jpg" alt="AI-generated steak set: preparation, cooking, plating and detail" width="1405" height="1857" loading="lazy" decoding="async"><figcaption>Steak</figcaption></figure>
+                <figure><img src="images/internship-fish-set.jpg" alt="AI-generated fish set: preparation, cooking, plating and detail" width="1405" height="1857" loading="lazy" decoding="async"><figcaption>Fish</figcaption></figure>
+                <figure><img src="images/internship-chicken-set.jpg" alt="AI-generated chicken set: preparation, cooking, plating and detail" width="1405" height="1857" loading="lazy" decoding="async"><figcaption>Chicken</figcaption></figure>
+            </div>
+            <p class="output-caption">AI-generated examples · Four scenes per set: preparation, cooking, plating, detail</p>
         </div>
     </section>
     <section class="content-section fade-section">
