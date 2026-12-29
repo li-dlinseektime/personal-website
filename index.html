@@ -305,6 +305,15 @@
             transform: translateY(0);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
+            @media (max-width: 540px) {
+            .hero-title { font-size: clamp(30px, 8.4vw, 40px); line-height: 1.2; }
+            .project-links, .about-links { flex-wrap: wrap; }
+            .nav-links { gap: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-section:not(.in-viewport) { opacity: 1; transform: none; }
+            html { scroll-behavior: auto; }
+        }
     </style>
 </head>
 <body>
@@ -325,12 +334,11 @@
     <section id="hero">
         <div class="container">
             <h1 class="hero-title">
-                Landscape architect building AI tools for designers. Figuring it out as I go.
+                Building AI-assisted workflows for real-world tasks.
             </h1>
-            <p class="hero-subtitle">Zhejiang University · 2026</p>
+            <p class="hero-subtitle">Zhejiang University · Graduate student · Expected 2028</p>
             <div class="hero-tagline">
-                <p>Building AI-assisted workflows for design and research.</p>
-                <p>Currently exploring product, applied AI, and creative tooling.</p>
+                <p>Exploring AI product, applied AI, and data-informed problem solving.</p>
             </div>
         </div>
     </section>
@@ -340,37 +348,45 @@
         <div class="container">
             <h2 class="section-title">Selected Work</h2>
 
-            <div class="project" data-href="promptdeck.html">
-                <p class="project-tag">AI Tool · 2026</p>
-                <h3 class="project-title">PromptDeck</h3>
-                <p class="project-desc">
-                    Designers lose prompts to network drops, scattered notes, and platform-switching. No tool was built with design workflows in mind. Built a lightweight prompt manager with LA-specific templates, draft autosave, and cross-platform tagging. No backend, no account required.
-                </p>
+            <div class="project" data-href="internship.html">
+                <p class="project-tag">Internship · 2026</p>
+                <h3 class="project-title">Applied AI in a Real Business Workflow</h3>
+                <p class="project-desc">Explored AI-assisted content workflows at a food brand, from image generation and quality control to an automatic video-mixing prototype and local AI application deployment.</p>
                 <div class="project-links">
-                    <a href="https://li-dlinseektime.github.io/promptdeck/">Live Site ↗</a>
-                    <a href="https://github.com/li-dlinseektime/promptdeck">GitHub ↗</a>
+                    <a href="internship.html">Case Study ↗</a>
                 </div>
             </div>
-
+            <div class="project" data-href="research-workflow.html">
+                <p class="project-tag">Workflow Design · 2026</p>
+                <h3 class="project-title">AI-assisted Research Workflow</h3>
+                <p class="project-desc">Designed a staged human–AI workflow for long-running research, then adapted it to a second project with structured evidence, explicit review points, and versioned deliverables.</p>
+                <div class="project-links">
+                    <a href="research-workflow.html">Case Study ↗</a>
+                </div>
+            </div>
+            <div class="project" data-href="promptdeck.html">
+                <p class="project-tag">Product Prototype · 2026</p>
+                <h3 class="project-title">PromptDeck: From Storage to Modular Reuse</h3>
+                <p class="project-desc">Built a lightweight prompt workspace, then extended it with a modular food-image prompt composer informed by real production tasks.</p>
+                <div class="project-links">
+                    <a href="promptdeck.html">Case Study ↗</a>
+                    <a href="https://li-dlinseektime.github.io/promptdeck/">Live Site ↗</a>
+                </div>
+            </div>
             <div class="project" data-href="wilderness.html">
-                <p class="project-tag">Research · 2024</p>
+                <p class="project-tag">Data Analysis · 2024–2025</p>
                 <h3 class="project-title">Decoding Urban Wilderness Perception</h3>
-                <p class="project-desc">
-                    How do Chinese and English-speaking publics perceive urban wilderness differently? Collected 67,000+ UGC reviews from Dianping and TripAdvisor. Applied BERTopic modeling, built a custom labeling system, ran statistical analysis across 138 topics. Unpublished research draft—demonstrates end-to-end text analysis pipeline without prior coding background.
-                </p>
+                <p class="project-desc">Explored public perceptions of urban wilderness through Chinese- and English-language reviews, topic modeling, a multi-dimensional coding framework, and statistical analysis.</p>
                 <div class="project-links">
                     <a href="wilderness.html">Research Notes ↗</a>
                 </div>
             </div>
-
-            <div class="project" onclick="window.open('https://li-dlinseektime.github.io/aigc-evaluation/', '_blank')">
-                <p class="project-tag">AIGC Evaluation · 2026</p>
+            <div class="project" data-href="https://li-dlinseektime.github.io/aigc-evaluation/">
+                <p class="project-tag">Model Evaluation · 2026</p>
                 <h3 class="project-title">AI Image Generation Tools — Oōeli Field Study</h3>
-                <p class="project-desc">
-                    Comparative evaluation of Nano Banana, Nano Banana Pro, and GPT Image 2 applied to 8 architectural transformation scenarios at Oōeli (天目里), Hangzhou. Assessed across architectural fidelity, design quality, and presentation usability.
-                </p>
+                <p class="project-desc">Compared image-generation models on eight architectural transformation scenarios in Hangzhou, examining architectural fidelity, design quality, and output usability.</p>
                 <div class="project-links">
-                    <a href="https://li-dlinseektime.github.io/aigc-evaluation/" target="_blank">Live Report ↗</a>
+                    <a href="https://li-dlinseektime.github.io/aigc-evaluation/">Live Report ↗</a>
                 </div>
             </div>
         </div>
@@ -382,13 +398,13 @@
             <h2 class="section-title">Background</h2>
             <div class="about-text">
                 <p>
-                    I studied landscape architecture and spent years learning to read space, ecology, and how people move through environments.
+                    My background is in landscape architecture, where I learned to observe how people interact with complex environments and turn those observations into design decisions.
                 </p>
                 <p>
-                    Somewhere along the way, I got obsessed with how AI is changing the tools designers use—and started building my own.
+                    I now apply that mindset to AI products and workflows: structuring messy information, testing model behavior, prototyping tools, and organizing work around clear outputs and human review.
                 </p>
                 <p>
-                    Currently transitioning into AI product and applied AI roles.
+                    I'm a graduate student at Zhejiang University seeking opportunities in AI product, applied AI, and product management.
                 </p>
                 <div class="about-links">
                     <a href="about.html" class="about-link">About me →</a>
@@ -402,7 +418,7 @@
     <section id="contact" class="fade-section">
         <div class="container">
             <h2 class="section-title">Contact</h2>
-            <p class="contact-text">Available for AI product / applied AI internships.</p>
+            <p class="contact-text">Available for AI product, applied AI, and product internships.</p>
             <div class="contact-links">
                 <a href="mailto:ldl0304020118@163.com">ldl0304020118@163.com</a>
                 <a href="https://github.com/li-dlinseektime">GitHub ↗</a>
